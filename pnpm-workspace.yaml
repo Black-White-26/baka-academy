@@ -1,0 +1,9 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+  - "workers/*"
+  - "spikes/*"
+# Dependency policy (ADR-020): never adopt a release younger than 14 days.
+allowBuilds:
+  esbuild: true
+minimumReleaseAge: 20160

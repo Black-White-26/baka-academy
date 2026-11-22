@@ -1,0 +1,33 @@
+# 10 - Risk Register
+
+Probability and impact scored 1-5; severity = P x I (Critical >= 20, High >= 12, Medium >= 6). Owners are roles (the owner is the product owner/developer in a personal project). Review at every sprint review; re-verify free-tier facts monthly.
+
+All risks the brief mandates are present: free-tier changes (R-01), free-tier data use (R-02), speech support (R-03), inaccurate AI corrections (R-04), inaccurate CEFR placement (R-05), sync conflicts (R-06), mobile notification reliability (R-07), disengagement (R-08), scope creep (R-09).
+
+| ID | Risk | Prob (1-5) | Impact (1-5) | Severity | Mitigation | Contingency | Owner |
+|---|---|---|---|---|---|---|---|
+| R-10 | Content production is the real bottleneck (curated A1-A2 + banks ~100 content-days) | 5 | 5 | 25 (Critical) | Parallel content track with its own backlog; AI-drafted + human-reviewed; ship A1 first | Reduce A2 to fewer modules; narrower placement pool | Product |
+| R-08 | User disengagement | 4 | 5 | 20 (Critical) | Short sessions, explainable daily plan, attendance recovery, monthly report, adjustable humour, minimal friction | Reduce cadence; pause mode | Product |
+| R-09 | Scope creep (voice, analytics, gamification, native clients) | 5 | 4 | 20 (Critical) | Strict MVP list; achievements removed; post-MVP gate requires concrete PWA limitation | Cut P2/P3 stories first (US-066 first) | Scrum master |
+| R-11 | Neon free compute exhausted by frequent ticks (compute suspends until next month at limit) | 4 | 5 | 20 (Critical) | KV-gated tick; measure in US-009; usage dashboard; Turso/D1 fallback documented | Switch DB to alternative free provider via migrations | DevOps |
+| R-12 | Vercel Hobby cron is once/day; reminder timing impossible there | 5 | 4 | 20 (Critical) | Cloudflare Worker cron (free) calls signed endpoint | Fallback: GitHub Actions schedule (best-effort) + ICS feed | DevOps |
+| R-04 | AI corrections are wrong or over-confident | 4 | 4 | 16 (High) | Confidence + 'verify' label; schema validation; golden-set tests; deterministic exercises remain source of truth | User can flag/dismiss correction; disable AI correction | Tech lead |
+| R-05 | CEFR placement inaccurate (uncalibrated items; weak writing/speaking assessment in free mode) | 4 | 4 | 16 (High) | Estimate wording, confidence, no single-test promotion, recalibration plan, simulation tests | Allow manual level override with audit trail | Product |
+| R-21 | Single point of failure: one developer/owner capacity underestimated | 4 | 4 | 16 (High) | Realistic capacity (30 SP/sprint), droppable stretch stories, sprint extensions justified | Re-baseline sprints | Scrum master |
+| R-01 | Free-tier limits change or models are removed (Gemini limits observed to differ per model and to change without notice; OpenRouter free list rotates) | 5 | 3 | 15 (High) | Limits are configuration not code; cache aggressively; chain of >=2 providers; weekly limit-check checklist | Free mode keeps all learning features; switch provider by URL/key | Owner |
+| R-18 | Backup gap: Neon free restore window only 6 hours | 3 | 5 | 15 (High) | Nightly encrypted pg_dump + restore drill | User export as secondary backup | DevOps |
+| R-02 | Free-tier prompts may be used by provider for product improvement (Gemini unpaid tier) | 4 | 3 | 12 (High) | Consent gate per provider; never send identifying data; user may order chain to avoid such providers | Disable provider; use only local/free mode | Owner |
+| R-03 | Browser speech recognition unsupported or inconsistent (Firefox, some mobile browsers) | 4 | 3 | 12 (High) | Capability detection; typed fallback always; optional Groq Whisper; support matrix | Voice treated as enhancement; core skills assessed by typing | Tech lead |
+| R-06 | Offline sync conflicts or duplicate events | 3 | 4 | 12 (High) | Append-only events, clientEventId idempotency, version checks for settings, fault-injection tests | Server-side reconcile tool; export before repair | Tech lead |
+| R-07 | Web Push unreliable on mobile (iOS requires installed PWA; OS may drop notifications) | 4 | 3 | 12 (High) | ICS feed with native alarms, in-app banner, delivery status tracking | Prompt user to use calendar feed | Tech lead |
+| R-16 | Timezone/DST bugs in recurrence and attendance | 3 | 4 | 12 (High) | Local-time recurrence, fixture matrix, spike first | Manual session edit; regenerate sessions | Tech lead |
+| R-19 | Persona humour harms learning or feels demeaning | 3 | 4 | 12 (High) | Humour level setting; guardrail tests; accuracy contract; 'Milo' default switch | Disable sarcasm; fallback to neutral | Product |
+| R-20 | TTS voice quality/availability varies by OS making listening items unreliable | 4 | 3 | 12 (High) | Capability checks; transcript fallback; evaluate Piper/Kokoro on-device post-MVP | Pre-recorded audio for placement items | Tech lead |
+| R-22 | MVP content covers A1-A2 only but learner may place higher | 3 | 4 | 12 (High) | Question 1 in decisions; B1+ users get practice mode via AI + exam banks | Prioritise B1 content over A1 | Product |
+| R-24 | Free-mode writing/speaking scoring is self-assessed and easily biased | 4 | 3 | 12 (High) | Weighted lower; objective checks; confidence cap; clear labelling | Exam includes only objective sections for promotion | Product |
+| R-14 | API key leakage (logs, client bundle, export) | 2 | 5 | 10 (Medium) | Server-only crypto module, redaction, leak tests, export excludes keys | Rotate keys; revoke at provider | Security |
+| R-15 | Cross-user data exposure once multi-user is enabled | 2 | 5 | 10 (Medium) | Repository pattern, isolation suite in CI, registration lockdown | Disable registrations; audit logs | Security |
+| R-13 | Vercel Hobby limits (non-commercial use, function duration, monthly quotas) | 3 | 3 | 9 (Medium) | Personal use only; stream within limits; keep functions light; monitor usage | Move to Cloudflare Workers/Pages or self-host | DevOps |
+| R-17 | Toolchain churn (Next 16, TypeScript 7, Vitest 5, Zod 4) causes incompatibilities | 3 | 3 | 9 (Medium) | Spike in S0; exact pins; fallback to previous major | Pin previous major | Tech lead |
+| R-23 | Learner has no L1 support at A1 (English-only explanations) | 3 | 3 | 9 (Medium) | Open question Q1; schema supports glosses per language | Add bilingual glosses in content | Product |
+| R-25 | Free third-party services discontinued (e.g. a provider adds billing) | 3 | 3 | 9 (Medium) | Provider-agnostic gateway; infrastructure ADR alternatives (D1, Turso, Cloudflare Pages) | Migrate with documented runbook | DevOps |

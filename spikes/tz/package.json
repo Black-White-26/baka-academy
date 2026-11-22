@@ -1,0 +1,13 @@
+{
+  "name": "@baka/spike-tz",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "spike": "node run.mjs"
+  },
+  "dependencies": {
+    "@js-temporal/polyfill": "0.5.1",
+    "luxon": "3.7.2"
+  }
+}

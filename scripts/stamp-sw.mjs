@@ -27,5 +27,8 @@ const dirty = (() => {
 })();
 if (dirty) id += `-d${Date.now().toString(36)}`;
 const tpl = readFileSync(join(root, "apps/web/public/sw.template.js"), "utf8");
-writeFileSync(join(root, "apps/web/public/sw.js"), tpl.replace("__BUILD_ID__", id));
+const out = tpl.replaceAll("__BUILD_ID__", id);
+if (out.includes("__BUILD_ID__"))
+  throw new Error("service worker still contains an unstamped placeholder");
+writeFileSync(join(root, "apps/web/public/sw.js"), out);
 console.log(`service worker stamped with build id ${id}`);

@@ -1,4 +1,4 @@
-/* Baka English Academy service worker. __BUILD_ID__ is stamped at build time (scripts/stamp-sw.mjs).
+/* Baka English Academy service worker. The build id placeholder below is stamped at build time (scripts/stamp-sw.mjs).
    Strategy: precache the offline page; navigations network-first with offline fallback;
    hashed static assets cache-first; never touch /api. Updates wait for user confirmation (no stranded clients). */
 const BUILD_ID = "__BUILD_ID__";

@@ -5,13 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
-    "prebuild": "node ../../scripts/stamp-sw.mjs",
+    "prebuild": "node ../../scripts/stamp-sw.mjs && node ../../scripts/generate-icons.mjs",
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc -p .",
     "test": "vitest run",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "drizzle-kit migrate"
+    "db:migrate": "drizzle-kit migrate",
+    "predev": "node ../../scripts/generate-icons.mjs"
   },
   "dependencies": {
     "@baka/contracts": "workspace:*",

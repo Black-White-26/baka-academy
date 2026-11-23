@@ -13,4 +13,4 @@ APP_TICK_URL = "https://YOUR-APP.vercel.app/api/internal/tick"
 
 [[kv_namespaces]]
 binding = "GATE"
-id = "REPLACE_WITH_KV_NAMESPACE_ID"
+id = "51d1c0d76d5a4e9ca7b81e074ae28285"

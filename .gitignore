@@ -11,3 +11,5 @@ dist
 .DS_Store
 apps/web/public/sw.js
 apps/web/next-env.d.ts
+
+apps/web/public/icons/

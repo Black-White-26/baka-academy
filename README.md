@@ -1,6 +1,6 @@
 # Baka English Academy
 
-A personal, installable (PWA) English academy that works for free. Planning documents: `docs/planning/` (00-12). Sprint 0 report: `docs/sprint-0/README.md`.
+A personal, installable (PWA) English academy that works for free. Planning documents (00-12) are delivered separately; the sprint reports are in `docs/sprint-0/`. Sprint 0 report: `docs/sprint-0/README.md`.
 
 ## Quick start
 
@@ -13,4 +13,4 @@ pnpm check                            # format, typecheck, lint, tests, build, b
 ```
 
 Layout: `apps/web` (Next.js), `packages/domain` (pure rules), `packages/contracts` (Zod), `workers/tick` (scheduler), `spikes/` (throwaway experiments), `drizzle/` (migrations).
-Conventions: `docs/planning/09-standards.md`. Status: `docs/planning/project-status.md`.
+Conventions follow planning doc 09-standards.

@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { ServiceWorkerRegistrar } from "@/client/service-worker-registrar";
 import { ThemeToggle } from "@/client/theme-toggle";
+import { UserMenu } from "@/client/user-menu";
 
 const NAV = [
   { label: "Today", href: "/" },
@@ -22,7 +23,10 @@ export function AppShell({ children }: { children: ReactNode }) {
         <Link className="brand" href="/">
           Baka English Academy
         </Link>
-        <ThemeToggle />
+        <span className="topbar-actions">
+          <ThemeToggle />
+          <UserMenu />
+        </span>
       </header>
       <nav aria-label="Main">
         <ul className="nav">

@@ -9,6 +9,10 @@ export const serverEnvSchema = z.object({
   DATABASE_URL: z.string().min(1).optional(),
   /** Shared secret for the signed scheduler tick (US-009). >= 32 chars when set. */
   TICK_HMAC_SECRET: z.string().min(32).optional(),
+  /** Session/cookie signing secret (Better Auth). >= 32 chars; required at runtime for auth. */
+  BETTER_AUTH_SECRET: z.string().min(32).optional(),
+  /** "false" locks registration once the owner exists (US-018). */
+  REGISTRATION_ENABLED: z.enum(["true", "false"]).default("true"),
 });
 export type ServerEnv = z.infer<typeof serverEnvSchema>;
 

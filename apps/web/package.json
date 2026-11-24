@@ -18,6 +18,7 @@
     "@baka/contracts": "workspace:*",
     "@baka/domain": "workspace:*",
     "@neondatabase/serverless": "1.2.0",
+    "better-auth": "1.7.18",
     "drizzle-orm": "0.45.4",
     "next": "16.4.5",
     "react": "19.3.1",

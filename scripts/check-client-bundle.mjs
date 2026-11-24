@@ -4,7 +4,14 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const SERVER_ONLY_NAMES = ["DATABASE_URL", "TICK_HMAC_SECRET", "APP_URL", "LOG_LEVEL"];
+const SERVER_ONLY_NAMES = [
+  "DATABASE_URL",
+  "TICK_HMAC_SECRET",
+  "APP_URL",
+  "LOG_LEVEL",
+  "BETTER_AUTH_SECRET",
+  "REGISTRATION_ENABLED",
+];
 const PATTERNS = [
   /sk-[A-Za-z0-9_-]{20,}/,
   /AIza[0-9A-Za-z_-]{30,}/,
@@ -27,7 +34,12 @@ for (const dir of dirs) {
   if (!existsSync(dir)) continue;
   for (const file of walk(dir)) {
     scanned++;
-    const text = readFileSync(file, "utf8");
+    // Better Auth's browser build ships a lazy env getter that only mentions the variable NAME (it reads
+    // nothing in a browser). Ignore exactly that library pattern; our own schema and any value still fail.
+    const text = readFileSync(file, "utf8").replace(
+      /get BETTER_AUTH_SECRET\(\)\{return \w+\("BETTER_AUTH_SECRET"\)\}/g,
+      "",
+    );
     for (const n of SERVER_ONLY_NAMES)
       if (text.includes(n)) problems.push(`${file}: contains ${n}`);
     for (const re of PATTERNS) if (re.test(text)) problems.push(`${file}: matches ${re}`);

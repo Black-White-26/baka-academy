@@ -1,3 +1,5 @@
-export * from "./env";
+// Client-safe contracts only. Server configuration lives at "@baka/contracts/env" so it can never be bundled for the browser.
+export * from "./auth";
 export * from "./health";
 export * from "./problem";
+export * from "./profile";

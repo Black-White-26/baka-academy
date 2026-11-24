@@ -18,6 +18,7 @@ export function jsonResponse(data: unknown, requestId: string, init: ResponseIni
 
 const TITLES: Record<ProblemCode, string> = {
   UNAUTHENTICATED: "Authentication required",
+  FORBIDDEN: "Forbidden",
   NOT_FOUND: "Not found",
   VALIDATION_FAILED: "Validation failed",
   CONFLICT_VERSION: "Version conflict",
@@ -34,6 +35,7 @@ export function problemResponse(opts: {
   code: ProblemCode;
   requestId: string;
   detail?: string;
+  errors?: { path: string; message: string }[];
   headers?: Record<string, string>;
 }): Response {
   const body = {
@@ -43,6 +45,7 @@ export function problemResponse(opts: {
     code: opts.code,
     requestId: opts.requestId,
     ...(opts.detail ? { detail: opts.detail } : {}),
+    ...(opts.errors ? { errors: opts.errors } : {}),
   };
   return new Response(JSON.stringify(body), {
     status: opts.status,

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
-import { SERVER_ONLY_ENV_NAMES } from "@baka/contracts";
+import { SERVER_ONLY_ENV_NAMES } from "@baka/contracts/env";
 import { parseServerEnv } from "./env";
 
 describe("parseServerEnv (US-006)", () => {

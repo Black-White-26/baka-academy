@@ -14,6 +14,7 @@
 Drizzle's dialect is chosen per project; a switch to SQLite means regenerating migrations and re-testing - cost is acknowledged and bounded by keeping domain logic outside SQL.
 
 ## 2. Conventions
+> Sprint 1 note: user and `user_id` columns are `text` (Better Auth's native id format), not `uuid`; see docs/sprint-1/README.md.
 - Primary keys: **UUIDv7** (time-ordered; generated app-side so clients can create event IDs offline); `text` for enums via CHECK or Postgres enums (decision: PG enums for stable sets, CHECK for evolving ones).
 - Timestamps: `timestamptz` in UTC; every user-facing instant stores the IANA zone separately where needed (`tz text`).
 - Every **user-owned** table has `user_id uuid NOT NULL REFERENCES "user"(id) ON DELETE CASCADE` and an index starting with `user_id`.

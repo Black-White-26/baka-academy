@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { healthResponseSchema, problemSchema, serverEnvSchema } from "./index";
+import { healthResponseSchema, problemSchema } from "./index";
+import { serverEnvSchema } from "./env";
 
 describe("serverEnvSchema", () => {
   it("applies defaults and accepts a minimal valid env", () => {
@@ -34,5 +35,34 @@ describe("problemSchema / healthResponseSchema", () => {
         meta: { requestId: "r1" },
       }).success,
     ).toBe(true);
+  });
+});
+
+import {
+  isValidTimeZone,
+  profilePatchSchema,
+  PROFILE_DEFAULTS,
+  profileFieldsSchema,
+} from "./index";
+
+describe("profile contracts (US-015)", () => {
+  it("defaults satisfy the schema and follow the PRD defaults", () => {
+    const parsed = profileFieldsSchema.parse(PROFILE_DEFAULTS);
+    expect(parsed.reminderLeadMin).toBe(15);
+    expect(parsed.graceMin).toBe(10);
+    expect(parsed.minCompletionPct).toBe(70);
+    expect(parsed.defaultTeacher).toBe("baka");
+  });
+  it("validates IANA zones", () => {
+    expect(isValidTimeZone("Europe/Paris")).toBe(true);
+    expect(isValidTimeZone("Mars/Olympus")).toBe(false);
+    expect(isValidTimeZone("")).toBe(false);
+  });
+  it("rejects unknown keys (no userId smuggling), missing version and out-of-range values", () => {
+    expect(profilePatchSchema.safeParse({ version: 1, userId: "x" }).success).toBe(false);
+    expect(profilePatchSchema.safeParse({ timezone: "UTC" }).success).toBe(false);
+    expect(profilePatchSchema.safeParse({ version: 1, graceMin: 31 }).success).toBe(false);
+    expect(profilePatchSchema.safeParse({ version: 1, minCompletionPct: 49 }).success).toBe(false);
+    expect(profilePatchSchema.safeParse({ version: 1, graceMin: 5 }).success).toBe(true);
   });
 });

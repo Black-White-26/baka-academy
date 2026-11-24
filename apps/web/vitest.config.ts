@@ -11,5 +11,11 @@ export default defineConfig({
       "server-only": src("./src/server/server-only-stub.ts"),
     },
   },
-  test: { environment: "node", include: ["src/**/*.test.ts"] },
+  test: {
+    environment: "node",
+    include: ["src/**/*.test.ts"],
+    // Password hashing + an in-memory Postgres per test: generous on slow or single-CPU CI runners.
+    testTimeout: 30_000,
+    hookTimeout: 30_000,
+  },
 });

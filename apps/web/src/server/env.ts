@@ -1,5 +1,5 @@
 import "server-only";
-import { serverEnvSchema, type ServerEnv } from "@baka/contracts";
+import { serverEnvSchema, type ServerEnv } from "@baka/contracts/env";
 
 let cached: ServerEnv | undefined;
 

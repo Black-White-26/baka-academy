@@ -3,6 +3,7 @@ import { z } from "zod";
 /** RFC 9457 problem+json with stable application codes (see docs/05-api.md). */
 export const PROBLEM_CODES = [
   "UNAUTHENTICATED",
+  "FORBIDDEN",
   "NOT_FOUND",
   "VALIDATION_FAILED",
   "CONFLICT_VERSION",

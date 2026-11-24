@@ -182,3 +182,70 @@ body {
     transition: none !important;
   }
 }
+
+.topbar-actions,
+.usermenu,
+.actions,
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-weight: 600;
+}
+.form label.check {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  font-weight: 400;
+  min-height: 44px;
+}
+.form input:not([type="checkbox"]):not([type="radio"]),
+.form select {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+.form input[type="checkbox"],
+.form input[type="radio"] {
+  width: 22px;
+  height: 22px;
+}
+fieldset {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  padding: 8px 12px;
+}
+.error {
+  color: var(--error);
+}
+.linklike {
+  background: none;
+  border: 0;
+  padding: 0;
+  min-height: 44px;
+  color: var(--primary);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.codes {
+  columns: 2;
+  list-style: none;
+  padding: 0;
+  font-size: 1.125rem;
+}

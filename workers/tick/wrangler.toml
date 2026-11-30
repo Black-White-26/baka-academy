@@ -9,7 +9,7 @@ compatibility_date = "2026-11-01"
 crons = ["* * * * *"]
 
 [vars]
-APP_TICK_URL = "https://YOUR-APP.vercel.app/api/internal/tick"
+APP_TICK_URL = "https://baka-academy.vercel.app/api/internal/tick"
 
 [[kv_namespaces]]
 binding = "GATE"

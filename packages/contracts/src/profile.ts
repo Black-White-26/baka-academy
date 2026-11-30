@@ -1,10 +1,10 @@
 import { z } from "zod";
+import { CEFR_LEVELS } from "./cefr";
 
 export const TEACHER_IDS = ["baka", "milo", "arthur", "viktor"] as const;
 export const ENGLISH_VARIANTS = ["en-GB", "en-US"] as const;
 export const CORRECTION_TIMINGS = ["immediate", "after_sentence", "after_conversation"] as const;
 export const GOAL_FOCUS = ["work", "travel", "study", "exams", "conversation", "fun"] as const;
-export const CEFR = ["A1", "A2", "B1", "B2", "C1", "C2"] as const;
 
 /** True when the runtime knows this IANA zone (works in Node and browsers). */
 export function isValidTimeZone(tz: string): boolean {
@@ -26,7 +26,7 @@ export const availabilitySlotSchema = z.object({
 
 export const goalsSchema = z.object({
   focus: z.array(z.enum(GOAL_FOCUS)).max(6),
-  targetLevel: z.enum(CEFR).optional(),
+  targetLevel: z.enum(CEFR_LEVELS).optional(),
   note: z.string().max(280).optional(),
 });
 

@@ -1,0 +1,121 @@
+{
+  "id": "a1-m01-l02",
+  "moduleId": "a1-m01",
+  "position": 2,
+  "title": "Numbers 0 to 20 and personal details",
+  "level": "A1",
+  "estMinutes": 15,
+  "skills": ["vocabulary", "reading"],
+  "objectives": ["Say and write the numbers 0 to 20", "Give your age and phone number"],
+  "contentVersion": 1,
+  "source": "ai-draft",
+  "reviewStatus": "unreviewed",
+  "blocks": [
+    {
+      "kind": "explain",
+      "title": "Numbers",
+      "body": "0 zero, 1 one, 2 two, 3 three, 4 four, 5 five, 6 six, 7 seven, 8 eight, 9 nine, 10 ten, 11 eleven, 12 twelve, 13 thirteen, 14 fourteen, 15 fifteen, 16 sixteen, 17 seventeen, 18 eighteen, 19 nineteen, 20 twenty. Be careful: thirteen (13) and thirty (30) sound similar."
+    },
+    { "kind": "exercise", "exerciseId": "num-fourteen" },
+    { "kind": "exercise", "exerciseId": "num-spell-thirteen" },
+    { "kind": "exercise", "exerciseId": "num-write-fifteen" },
+    {
+      "kind": "example",
+      "items": [{ "text": "I am twenty years old." }, { "text": "What is your phone number?" }]
+    },
+    { "kind": "exercise", "exerciseId": "num-gap-age" },
+    { "kind": "exercise", "exerciseId": "num-order-age" },
+    { "kind": "exercise", "exerciseId": "num-phone" },
+    { "kind": "exercise", "exerciseId": "num-read-omar" }
+  ],
+  "exercises": [
+    {
+      "id": "num-fourteen",
+      "type": "mcq",
+      "skill": "vocabulary",
+      "level": "A1",
+      "errorType": "numbers_teens",
+      "prompt": "Which number is fourteen?",
+      "options": ["4", "14", "40", "41"],
+      "correctIndex": 1,
+      "explanation": "Fourteen is 14. Forty is 40."
+    },
+    {
+      "id": "num-spell-thirteen",
+      "type": "mcq",
+      "skill": "vocabulary",
+      "level": "A1",
+      "errorType": "numbers_spelling",
+      "prompt": "How do you write 13 in words?",
+      "options": ["thirteen", "thirty", "threeteen", "thirten"],
+      "correctIndex": 0,
+      "explanation": "13 is thirteen. Thirty is 30."
+    },
+    {
+      "id": "num-write-fifteen",
+      "type": "typed",
+      "skill": "vocabulary",
+      "level": "A1",
+      "errorType": "numbers_spelling",
+      "prompt": "Write 15 in words.",
+      "accepted": ["fifteen"],
+      "explanation": "15 is fifteen (not fiveteen)."
+    },
+    {
+      "id": "num-gap-age",
+      "type": "gap_fill",
+      "skill": "vocabulary",
+      "level": "A1",
+      "errorType": "numbers_spelling",
+      "prompt": "I am ___ years old. (20)",
+      "answers": [["twenty"]],
+      "explanation": "20 is twenty."
+    },
+    {
+      "id": "num-order-age",
+      "type": "reorder",
+      "skill": "grammar",
+      "level": "A1",
+      "errorType": "word_order_statement",
+      "prompt": "Put the words in order.",
+      "tokens": ["old", "I", "twenty", "am", "years"],
+      "solution": ["I", "am", "twenty", "years", "old"],
+      "explanation": "We say I am twenty years old."
+    },
+    {
+      "id": "num-phone",
+      "type": "typed",
+      "skill": "vocabulary",
+      "level": "A1",
+      "errorType": "set_phrases",
+      "prompt": "Complete the question: What is your phone ___?",
+      "accepted": ["number"],
+      "explanation": "We say phone number."
+    },
+    {
+      "id": "num-read-omar",
+      "type": "mcq",
+      "skill": "reading",
+      "level": "A1",
+      "errorType": "reading_details",
+      "prompt": "Read: \"My name is Omar. I am nineteen.\" How old is Omar?",
+      "options": ["Nine", "Nineteen", "Ninety", "Fifteen"],
+      "correctIndex": 1,
+      "explanation": "Omar says he is nineteen (19)."
+    }
+  ],
+  "vocabulary": [
+    {
+      "lemma": "number",
+      "pos": "noun",
+      "meaning": "a word or symbol for a quantity",
+      "example": "What is your phone number?"
+    },
+    {
+      "lemma": "old",
+      "pos": "adjective",
+      "meaning": "having lived or existed for many years",
+      "example": "I am twenty years old."
+    }
+  ]
+}

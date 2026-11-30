@@ -1,0 +1,138 @@
+{
+  "id": "a1-m01-l01",
+  "moduleId": "a1-m01",
+  "position": 1,
+  "title": "Greetings and the verb to be",
+  "level": "A1",
+  "estMinutes": 15,
+  "skills": ["grammar", "vocabulary"],
+  "objectives": [
+    "Say hello at different times of day",
+    "Use am, is and are with I, you, he, she, they"
+  ],
+  "contentVersion": 1,
+  "source": "ai-draft",
+  "reviewStatus": "unreviewed",
+  "blocks": [
+    {
+      "kind": "explain",
+      "title": "Greetings",
+      "body": "We say Good morning before about 12 o'clock, Good afternoon until about 6 o'clock, and Good evening after that. Good night is only for going to bed. Hello and Hi work at any time."
+    },
+    { "kind": "exercise", "exerciseId": "greeting-morning" },
+    {
+      "kind": "explain",
+      "title": "The verb to be",
+      "body": "Use am with I, is with he, she and it, and are with you, we and they. In speech we often shorten: I am becomes I'm, she is becomes she's, they are becomes they're."
+    },
+    {
+      "kind": "example",
+      "items": [
+        { "text": "I am from Spain.", "note": "I + am" },
+        { "text": "She is a teacher.", "note": "she + is" },
+        { "text": "They are students.", "note": "they + are" }
+      ]
+    },
+    { "kind": "exercise", "exerciseId": "be-she-teacher" },
+    { "kind": "exercise", "exerciseId": "be-gaps-spain" },
+    { "kind": "exercise", "exerciseId": "be-full-form" },
+    { "kind": "exercise", "exerciseId": "be-gaps-students" },
+    { "kind": "exercise", "exerciseId": "intro-my-name" },
+    { "kind": "exercise", "exerciseId": "intro-nice-to-meet" }
+  ],
+  "exercises": [
+    {
+      "id": "greeting-morning",
+      "type": "mcq",
+      "skill": "vocabulary",
+      "level": "A1",
+      "errorType": "greetings_time",
+      "prompt": "Choose the correct greeting for 9 a.m.",
+      "options": ["Good night", "Good morning", "Good afternoon", "Goodbye"],
+      "correctIndex": 1,
+      "explanation": "We say Good morning before about 12 o'clock. Good night is only for going to bed."
+    },
+    {
+      "id": "be-she-teacher",
+      "type": "mcq",
+      "skill": "grammar",
+      "level": "A1",
+      "errorType": "be_agreement",
+      "prompt": "She ___ a teacher.",
+      "options": ["am", "is", "are"],
+      "correctIndex": 1,
+      "explanation": "Use is with he, she and it."
+    },
+    {
+      "id": "be-gaps-spain",
+      "type": "gap_fill",
+      "skill": "grammar",
+      "level": "A1",
+      "errorType": "be_agreement",
+      "prompt": "I ___ from Spain. You ___ my friend.",
+      "answers": [["am"], ["are"]],
+      "explanation": "I goes with am. You goes with are."
+    },
+    {
+      "id": "be-full-form",
+      "type": "typed",
+      "skill": "grammar",
+      "level": "A1",
+      "errorType": "be_contractions",
+      "prompt": "Write the full form of I'm.",
+      "accepted": ["I am"],
+      "explanation": "I'm is the short form of I am."
+    },
+    {
+      "id": "be-gaps-students",
+      "type": "gap_fill",
+      "skill": "grammar",
+      "level": "A1",
+      "errorType": "be_agreement",
+      "prompt": "He ___ a student. They ___ students.",
+      "answers": [["is"], ["are"]],
+      "explanation": "He goes with is. They goes with are."
+    },
+    {
+      "id": "intro-my-name",
+      "type": "reorder",
+      "skill": "grammar",
+      "level": "A1",
+      "errorType": "word_order_statement",
+      "prompt": "Put the words in order.",
+      "tokens": ["name", "My", "Anna", "is"],
+      "solution": ["My", "name", "is", "Anna"],
+      "explanation": "In English a statement starts with the subject: My name is Anna."
+    },
+    {
+      "id": "intro-nice-to-meet",
+      "type": "typed",
+      "skill": "vocabulary",
+      "level": "A1",
+      "errorType": "set_phrases",
+      "prompt": "Complete the phrase: Nice to ___ you.",
+      "accepted": ["meet"],
+      "explanation": "We say Nice to meet you when we meet someone for the first time."
+    }
+  ],
+  "vocabulary": [
+    {
+      "lemma": "hello",
+      "pos": "phrase",
+      "meaning": "a greeting you can use at any time",
+      "example": "Hello, my name is Anna."
+    },
+    {
+      "lemma": "teacher",
+      "pos": "noun",
+      "meaning": "a person who teaches",
+      "example": "She is a teacher."
+    },
+    {
+      "lemma": "student",
+      "pos": "noun",
+      "meaning": "a person who studies",
+      "example": "They are students."
+    }
+  ]
+}

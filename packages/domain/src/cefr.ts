@@ -1,17 +1,9 @@
-/** CEFR scale. Results derived from it are ESTIMATES, never certification (BR-09). */
-export const CEFR_LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"] as const;
-export type CefrLevel = (typeof CEFR_LEVELS)[number];
+import { CEFR_LEVELS, type CefrLevel } from "@baka/contracts";
 
-export const SKILLS = [
-  "grammar",
-  "vocabulary",
-  "reading",
-  "listening",
-  "writing",
-  "speaking",
-] as const;
-export type Skill = (typeof SKILLS)[number];
+export { CEFR_LEVELS, SKILLS } from "@baka/contracts";
+export type { CefrLevel, Skill } from "@baka/contracts";
 
+/** CEFR results are ESTIMATES, never certification (BR-09). */
 export function isCefrLevel(value: string): value is CefrLevel {
   return (CEFR_LEVELS as readonly string[]).includes(value);
 }

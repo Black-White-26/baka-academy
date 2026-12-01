@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "typecheck": "tsc -p .",
-    "test": "vitest run"
+    "test": "vitest run",
+    "build:bundle": "node scripts/build-bundle.mjs"
   },
   "dependencies": {
     "@baka/contracts": "workspace:*",
@@ -14,5 +15,10 @@
   "devDependencies": {
     "@types/node": "^22.20.5",
     "vitest": "5.1.0"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./bundle": "./src/bundle.ts",
+    "./validate": "./src/validate.ts"
   }
 }

@@ -4,5 +4,6 @@ export * from "./cefr";
 export * from "./content";
 export * from "./exercise";
 export * from "./health";
+export * from "./learning";
 export * from "./problem";
 export * from "./profile";

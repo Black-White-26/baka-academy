@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 const config: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
-  transpilePackages: ["@baka/domain", "@baka/contracts"],
+  transpilePackages: ["@baka/domain", "@baka/contracts", "@baka/content"],
   async headers() {
     return [
       {

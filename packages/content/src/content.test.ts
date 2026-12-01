@@ -4,6 +4,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { gradeExercise, solutionResponse } from "@baka/domain";
 import { DATA_DIR, formatIssues, loadContent } from "./load";
+import { getContent } from "./bundle";
+import { render } from "../scripts/build-bundle.mjs";
 
 describe("curated content (TC-017)", () => {
   const content = loadContent();
@@ -93,5 +95,21 @@ describe("content validation catches mistakes with readable locations", () => {
     cpSync(DATA_DIR, dir, { recursive: true });
     writeFileSync(join(dir, "a1", "a1-m01-l01.json"), "{ not json");
     expect(formatIssues(loadContent(dir).issues)).toContain("invalid JSON");
+  });
+});
+
+describe("compiled bundle", () => {
+  it("is up to date with the data directory (run build:bundle after editing content)", () => {
+    const current = readFileSync(new URL("./bundle.generated.ts", import.meta.url), "utf8");
+    expect(current).toBe(render());
+  });
+  it("loads, matches the validated files and exposes lookups plus a stable version", () => {
+    const bundle = getContent();
+    const fromFiles = loadContent();
+    expect(bundle.lessons.map((l) => l.id)).toEqual(fromFiles.lessons.map((l) => l.id));
+    expect(bundle.lessonById.get("a1-m01-l01")?.title).toContain("Greetings");
+    expect(bundle.exerciseById.get("be-she-teacher")?.lesson.id).toBe("a1-m01-l01");
+    expect(bundle.version).toMatch(/^[0-9a-f]{8}$/);
+    expect(getContent().version).toBe(bundle.version);
   });
 });

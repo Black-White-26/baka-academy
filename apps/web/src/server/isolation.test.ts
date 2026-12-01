@@ -12,6 +12,16 @@ import {
   createOnboardingRoutes,
   createProfileRoutes,
 } from "./routes/profile";
+import {
+  createAttemptRoutes,
+  createCurriculumRoutes,
+  createLearningNextRoutes,
+  createLessonProgressRoutes,
+  createLessonRoutes,
+  createMistakesRoutes,
+  createSkillsRoutes,
+  createSyncEventsRoutes,
+} from "./routes/learning";
 import { createTestApp, makeRequest, signUp } from "./testing/test-app";
 import type { Services } from "./services";
 
@@ -25,6 +35,14 @@ const handlerFor = (s: Services, key: string): Handler => {
     "PUT /api/v1/onboarding": createOnboardingRoutes(s).PUT,
     "POST /api/v1/onboarding/complete": createOnboardingCompleteRoutes(s).POST,
     "POST /api/v1/account/recovery-codes": createRecoveryCodesRoutes(s).POST,
+    "GET /api/v1/curriculum": createCurriculumRoutes(s).GET,
+    "GET /api/v1/lessons/[id]": createLessonRoutes(s).GET,
+    "PUT /api/v1/lessons/[id]/progress": createLessonProgressRoutes(s).PUT,
+    "POST /api/v1/attempts": createAttemptRoutes(s).POST,
+    "POST /api/v1/sync/events": createSyncEventsRoutes(s).POST,
+    "GET /api/v1/learning/next": createLearningNextRoutes(s).GET,
+    "GET /api/v1/skills": createSkillsRoutes(s).GET,
+    "GET /api/v1/mistakes": createMistakesRoutes(s).GET,
   };
   const h = map[key];
   if (!h) throw new Error(`No handler registered for ${key}`);
@@ -35,13 +53,20 @@ let app: Services;
 let A: { cookie: string; userId: string };
 let B: { cookie: string; userId: string };
 const NAMES = { A: "Alice-Owner", B: "Bob-Attacker" };
+const LESSON = "a1-m01-l01";
+const attemptBody = (id: string, response: unknown, exerciseId = "be-she-teacher") => ({
+  clientEventId: id,
+  exerciseId,
+  lessonId: LESSON,
+  response,
+});
 
 const call = (cookie: string | undefined, method: string, path: string, json?: unknown) =>
   handlerFor(
     app,
     `${method} ${path}`,
   )(
-    makeRequest(app, method, path, {
+    makeRequest(app, method, path.replace("[id]", LESSON), {
       ...(cookie ? { cookie } : {}),
       ...(json !== undefined ? { json } : {}),
     }),
@@ -64,6 +89,20 @@ beforeAll(async () => {
     defaultTeacher: "viktor",
   });
   await call(A.cookie, "PUT", "/api/v1/onboarding", { step: 3, privacyAcknowledged: true });
+  // Learning state for A: wrong answers (a repeated mistake), an event id B will try to reuse, completed lesson 1.
+  for (const [i, ex] of [
+    ["be-she-teacher", { choice: 0 }],
+    ["be-gaps-spain", { answers: ["is", "is"] }],
+    ["be-gaps-students", { answers: ["are", "is"] }],
+  ] as const) {
+    await call(
+      A.cookie,
+      "POST",
+      "/api/v1/attempts",
+      attemptBody(`alice-event-${i}`, ex === undefined ? {} : ex, i),
+    );
+  }
+  await call(A.cookie, "PUT", "/api/v1/lessons/[id]/progress", { blocksDone: 99 });
 });
 
 /** One entry per user-owned route+method: user B attacks, user A's data must be unaffected (TC-011). */
@@ -121,6 +160,97 @@ const ATTACKS: Record<string, () => Promise<void>> = {
     expect((await call(B.cookie, "POST", "/api/v1/onboarding/complete")).status).toBe(200);
     const a = await body<{ completed: boolean }>(await call(A.cookie, "GET", "/api/v1/onboarding"));
     expect(a.completed).toBe(false); // B completing did not complete A
+  },
+  "GET /api/v1/curriculum": async () => {
+    const lessonsOf = async (u: { cookie: string }) =>
+      (
+        await body<{ modules: { lessons: { id: string; status: string }[] }[] }>(
+          await call(u.cookie, "GET", "/api/v1/curriculum"),
+        )
+      ).modules[0]?.lessons;
+    expect((await lessonsOf(A))?.find((l) => l.id === LESSON)?.status).toBe("completed");
+    expect((await lessonsOf(B))?.find((l) => l.id === LESSON)?.status).toBe("not_started");
+  },
+  "GET /api/v1/lessons/[id]": async () => {
+    const d = await body<{ progress: { status: string; blocksDone: number } }>(
+      await call(B.cookie, "GET", "/api/v1/lessons/[id]"),
+    );
+    expect(d.progress).toMatchObject({ status: "not_started", blocksDone: 0 });
+  },
+  "PUT /api/v1/lessons/[id]/progress": async () => {
+    const aBefore = await body<{ progress: unknown }>(
+      await call(A.cookie, "GET", "/api/v1/lessons/[id]"),
+    );
+    expect(
+      (await call(B.cookie, "PUT", "/api/v1/lessons/[id]/progress", { blocksDone: 1 })).status,
+    ).toBe(200);
+    expect(
+      await body<{ progress: unknown }>(await call(A.cookie, "GET", "/api/v1/lessons/[id]")),
+    ).toEqual(aBefore);
+    const b = await body<{ progress: { blocksDone: number } }>(
+      await call(B.cookie, "GET", "/api/v1/lessons/[id]"),
+    );
+    expect(b.progress.blocksDone).toBe(1);
+  },
+  "POST /api/v1/attempts": async () => {
+    // Reusing A's event id must neither reveal A's attempt (status stays "applied") nor touch A's data.
+    const aSkills = await body<{ skills: unknown }>(await call(A.cookie, "GET", "/api/v1/skills"));
+    const res = await body<{ status: string; correct: boolean }>(
+      await call(
+        B.cookie,
+        "POST",
+        "/api/v1/attempts",
+        attemptBody("alice-event-be-she-teacher", { choice: 1 }),
+      ),
+    );
+    expect(res).toMatchObject({ status: "applied", correct: true });
+    expect(await body<{ skills: unknown }>(await call(A.cookie, "GET", "/api/v1/skills"))).toEqual(
+      aSkills,
+    );
+  },
+  "POST /api/v1/sync/events": async () => {
+    const mk = (id: string) => ({
+      clientEventId: id,
+      type: "exercise_attempt",
+      schemaVersion: 1,
+      payload: { exerciseId: "be-she-teacher", lessonId: LESSON, response: { choice: 1 } },
+    });
+    const aSkills = await body<{ skills: unknown }>(await call(A.cookie, "GET", "/api/v1/skills"));
+    const res = await body<{ results: { status: string }[] }>(
+      await call(B.cookie, "POST", "/api/v1/sync/events", {
+        events: [mk("alice-event-be-gaps-spain"), mk("bob-own-event-1")],
+      }),
+    );
+    expect(res.results.map((r) => r.status)).toEqual(["applied", "applied"]);
+    expect(await body<{ skills: unknown }>(await call(A.cookie, "GET", "/api/v1/skills"))).toEqual(
+      aSkills,
+    );
+  },
+  "GET /api/v1/learning/next": async () => {
+    const a = await body<{ reasonCodes: string[] }>(
+      await call(A.cookie, "GET", "/api/v1/learning/next"),
+    );
+    const b = await body<{ reasonCodes: string[] }>(
+      await call(B.cookie, "GET", "/api/v1/learning/next"),
+    );
+    expect(a.reasonCodes[0]).toContain("REPEATED_MISTAKE");
+    expect(b.reasonCodes).toEqual(["NEXT_IN_SEQUENCE"]);
+  },
+  "GET /api/v1/skills": async () => {
+    const grammar = async (u: { cookie: string }) =>
+      (
+        await body<{ skills: { skill: string; mastery: number }[] }>(
+          await call(u.cookie, "GET", "/api/v1/skills"),
+        )
+      ).skills.find((s) => s.skill === "grammar")?.mastery ?? 0;
+    expect(await grammar(A)).toBeLessThan(0.5); // A answered wrongly
+    expect(await grammar(B)).toBeGreaterThan(0.5); // B only answered correctly
+  },
+  "GET /api/v1/mistakes": async () => {
+    const a = await body<{ mistakes: unknown[] }>(await call(A.cookie, "GET", "/api/v1/mistakes"));
+    const b = await body<{ mistakes: unknown[] }>(await call(B.cookie, "GET", "/api/v1/mistakes"));
+    expect(a.mistakes.length).toBeGreaterThan(0);
+    expect(b.mistakes).toEqual([]);
   },
   "POST /api/v1/account/recovery-codes": async () => {
     const aCodes = (
@@ -203,6 +333,8 @@ describe("user-owned table registry (TC-012)", () => {
     account: "recovery reset updates only the e-mail's own account",
     profile: "profileRepo(userId) scoping; PATCH/GET/PUT attacks above",
     recoveryCode: "recoveryRepo(userId) scoping; recovery-codes attack above",
+    exerciseAttempt: "attemptRepo(userId) scoping; attempts attack",
+    lessonProgress: "progressRepo(userId) scoping; progress attack",
   };
 
   it("every table with a user_id column is registered as user-owned", () => {

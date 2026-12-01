@@ -205,6 +205,9 @@ importers:
 
   apps/web:
     dependencies:
+      '@baka/content':
+        specifier: workspace:*
+        version: link:../../packages/content
       '@baka/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts

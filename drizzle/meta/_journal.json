@@ -15,6 +15,13 @@
       "when": 1795505347762,
       "tag": "0001_busy_moondragon",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796112207391,
+      "tag": "0002_elite_jack_flag",
+      "breakpoints": true
     }
   ]
 }

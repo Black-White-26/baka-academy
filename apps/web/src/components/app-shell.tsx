@@ -1,16 +1,9 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { MainNav } from "@/client/main-nav";
 import { ServiceWorkerRegistrar } from "@/client/service-worker-registrar";
 import { ThemeToggle } from "@/client/theme-toggle";
 import { UserMenu } from "@/client/user-menu";
-
-const NAV = [
-  { label: "Today", href: "/" },
-  { label: "Learn", href: null },
-  { label: "Calendar", href: null },
-  { label: "Practice", href: null },
-  { label: "Progress", href: null },
-] as const;
 
 export function AppShell({ children }: { children: ReactNode }) {
   return (
@@ -28,21 +21,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <UserMenu />
         </span>
       </header>
-      <nav aria-label="Main">
-        <ul className="nav">
-          {NAV.map((item) => (
-            <li key={item.label}>
-              {item.href ? (
-                <Link href={item.href} aria-current={item.href === "/" ? "page" : undefined}>
-                  {item.label}
-                </Link>
-              ) : (
-                <span aria-disabled="true">{item.label} (soon)</span>
-              )}
-            </li>
-          ))}
-        </ul>
-      </nav>
+      <MainNav />
       <main id="main" className="main">
         {children}
       </main>

@@ -249,3 +249,62 @@ fieldset {
   padding: 0;
   font-size: 1.125rem;
 }
+.lessons,
+.plain {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.lessons li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+}
+.lessons a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.meta,
+.why {
+  color: var(--text-muted);
+}
+progress {
+  width: 100%;
+  height: 10px;
+}
+.gap {
+  width: 6rem;
+  margin: 0 6px;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+.gaps {
+  line-height: 3;
+}
+.answer-line {
+  min-height: 2.5rem;
+  padding: 8px 12px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-control);
+}
+.feedback {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: var(--radius-control);
+  border: 2px solid var(--border);
+}
+.feedback.ok {
+  border-color: var(--success);
+}
+.feedback.bad {
+  border-color: var(--error);
+}

@@ -5,10 +5,12 @@ import {
   integer,
   jsonb,
   pgTable,
+  primaryKey,
   real,
   smallint,
   text,
   timestamp,
+  unique,
   type AnyPgTable,
 } from "drizzle-orm/pg-core";
 import type { OnboardingState, ProfileFieldsJson } from "./types";
@@ -140,6 +142,53 @@ export const recoveryCode = pgTable(
   (t) => [index("recovery_code_user_hash_idx").on(t.userId, t.codeHash)],
 );
 
+/** One graded answer. Events are idempotent: (user_id, client_event_id) is unique (US-023, ADR-008). */
+export const exerciseAttempt = pgTable(
+  "exercise_attempt",
+  {
+    id: text("id").primaryKey(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    exerciseId: text("exercise_id").notNull(),
+    lessonId: text("lesson_id").notNull(),
+    /** Fingerprint of the content release the exercise came from. */
+    contentVersion: text("content_version").notNull(),
+    /** Denormalised from content so mastery can be rebuilt from attempts alone. */
+    skill: text("skill").notNull(),
+    level: text("level").notNull(),
+    correct: boolean("correct").notNull(),
+    score: real("score").notNull(),
+    errorType: text("error_type"),
+    response: jsonb("response").$type<unknown>().notNull(),
+    timeMs: integer("time_ms"),
+    clientEventId: text("client_event_id").notNull(),
+    occurredAt: ts("occurred_at").notNull(),
+    receivedAt: ts("received_at").notNull().defaultNow(),
+  },
+  (t) => [
+    unique("exercise_attempt_user_event_uq").on(t.userId, t.clientEventId),
+    index("exercise_attempt_user_time_idx").on(t.userId, t.occurredAt),
+    index("exercise_attempt_user_exercise_idx").on(t.userId, t.exerciseId),
+  ],
+);
+
+export const lessonProgress = pgTable(
+  "lesson_progress",
+  {
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    lessonId: text("lesson_id").notNull(),
+    status: text("status").notNull(),
+    blocksDone: integer("blocks_done").notNull(),
+    contentVersion: text("content_version").notNull(),
+    completedAt: ts("completed_at"),
+    updatedAt: ts("updated_at").notNull().defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.lessonId] })],
+);
+
 /** Generic fixed-window limiter for sensitive API routes (US-012). Not user-owned (keyed by ip/email). */
 export const appRateLimit = pgTable("app_rate_limit", {
   key: text("key").primaryKey(),
@@ -156,4 +205,6 @@ export const USER_OWNED_TABLES: Record<string, AnyPgTable> = {
   account,
   profile,
   recoveryCode,
+  exerciseAttempt,
+  lessonProgress,
 };
